@@ -1,0 +1,21 @@
+{
+    "project": "Porcelain Tiles TV",
+    "localRoot": "/Users/neilwilliams/Herd/pt-tv",
+    "remote": { "type": "ssh", "env": "TV" },
+    "ignore": [
+        ".git",
+        ".gitignore",
+        ".DS_Store",
+        "node_modules",
+        "* copy.*",
+        "*.log",
+        "error_log"
+    ],
+    "targets": [
+        {
+            "name": "Theme",
+            "path": "wp-content/themes/porcelain-tiles-2026",
+            "git": true
+        }
+    ]
+}

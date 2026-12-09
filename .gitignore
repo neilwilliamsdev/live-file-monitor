@@ -4,6 +4,7 @@ node_modules/
 # Environment variables / credentials
 .env
 .env.*
+!.env.example
 
 # Logs
 logs/
@@ -24,3 +25,5 @@ Thumbs.db
 tmp/
 temp/
 *.tmp
+# Last-sync records (per machine)
+state/

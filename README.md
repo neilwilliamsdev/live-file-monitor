@@ -1,5 +1,55 @@
 # Live File Monitor
 
+## Sync loop: `lfm` (live edits → local git repo)
+
+For sites where someone edits files directly on the live server (for example a
+colleague styling a theme in place), `lfm` finds what changed on live, downloads
+it into the local repo and commits it on the current branch.
+
+It compares **file contents** (SHA-1), not dates, against a record of what live
+looked like at the last sync. So it can tell apart:
+
+| Status | Meaning | What `pull` does |
+|---|---|---|
+| Changed on live / New on live | edited or added on live since the last sync | downloads and commits it |
+| Deleted on live | removed on live, unchanged locally | deletes locally only with `--deletions` |
+| Changed on live AND locally | both sides edited the file differently | leaves it alone; use `lfm diff` |
+| Changed / New / Deleted locally | your work, not on live yet | nothing |
+
+Live is **read-only** to the tool: it runs `find` + `sha1sum` over SSH and downloads
+files. It never uploads, renames or deletes anything on the server.
+
+### Setup (once per site)
+
+1. Site file: `sites/<name>.json` (committed, no secrets). See `sites/tv.json`.
+2. Credentials: copy `.env.example` to `.env` (git-ignored) and fill in the
+   `<PREFIX>_SSH_HOST`, `_SSH_USER`, `_SSH_KEY` (path to a private key),
+   `_REMOTE_ROOT` (WordPress folder on the server) for the site.
+3. Run `lfm status <name>` and paste the printed `SSH_FINGERPRINT` line into `.env`
+   so later runs refuse to talk to a different server.
+4. Right after deploying (when live = local), run `lfm init <name>` to record the
+   starting point.
+
+### Day to day
+
+```bash
+node bin/lfm.js status tv          # what changed where (or: npm run tv)
+node bin/lfm.js pull tv --dry-run  # what pull would do
+node bin/lfm.js pull tv            # download live edits, commit on the current branch
+node bin/lfm.js diff tv css/tile-colour.css   # live vs local for one file
+git push                           # pull never pushes
+```
+
+`status --check` exits with code 2 when there is something to pull (for scripts or
+a scheduled check). After you deploy your own changes, run `init` again so they
+become the new starting point.
+
+Tests: `npm test` (uses a local folder in place of the server).
+
+---
+
+## Original prototype: `node index.js <local-site-path>`
+
 Live File Monitor is a small Node.js utility for comparing a local project against one or more remote SFTP targets and reporting differences. It is designed for situations where you want to detect whether files on the remote server are newer than local files, or whether the remote has files that do not exist locally.
 
 This project is still a working prototype, but the core scan-and-compare flow is implemented and runnable from the command line.
