@@ -1,8 +1,8 @@
 # Crib sheet
 
-- **Doc:** "Live file monitor: crib sheet" — a Claude Doc
-  https://claude.ai/artifact/5tsfShrBvBZc5sHG7zviHE
-  (doc ID `27a2b57f-95d0-4888-b7b2-086a83321ec9`)
+- **Doc:** "Live file monitor" — a Google Doc in the shared team folder
+  https://docs.google.com/document/d/1xUO7_Jj-0QquQasCy-YwaNyCz-RxqFS8rCaITmOA5u8/edit
+  (doc ID `1xUO7_Jj-0QquQasCy-YwaNyCz-RxqFS8rCaITmOA5u8`). Edit it with the Google Docs connector.
 - **Covers:** the `lfm` command in this repo (status, init, pull, diff, sites),
   the site files in `sites/`, and the TV theme loop.
 
